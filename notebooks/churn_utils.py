@@ -2,6 +2,10 @@ from pathlib import Path
 import pandas as pd
 from scipy import stats
 import numpy as np
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.metrics import (fbeta_score, precision_score, recall_score, f1_score,
+                             accuracy_score, roc_auc_score, average_precision_score)
 
 
 DATA_DIR = Path("/Users/m1/Documents/Projects/churn/data")  
@@ -47,3 +51,19 @@ def cramers_v(x, y):
     phi2c = max(0, phi2 - (k-1)*(r-1)/(n-1))                      # bias correction
     rc, kc = r - (r-1)**2/(n-1), k - (k-1)**2/(n-1)
     return np.sqrt(phi2c / max(1e-12, min(kc-1, rc-1)))
+
+
+def make_preprocessor(scale: bool) -> ColumnTransformer:
+    return ColumnTransformer(
+        [("num", StandardScaler() if scale else "passthrough", num_cols),
+         ("cat", OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False), cat_cols)],
+        verbose_feature_names_out=False).set_output(transform="pandas")
+
+def metrics_at(y_true, proba, thr=0.50):
+    """All metrics for a given decision threshold (threshold-free AUCs use the probabilities)."""
+    pred = (proba >= thr).astype(int)
+    return {"threshold": thr,
+            "recall": recall_score(y_true, pred), "precision": precision_score(y_true, pred, zero_division=0),
+            "f1": f1_score(y_true, pred), "f2": fbeta_score(y_true, pred, beta=2),
+            "accuracy": accuracy_score(y_true, pred), "share_flagged": pred.mean(),
+            "roc_auc": roc_auc_score(y_true, proba), "pr_auc": average_precision_score(y_true, proba)}
