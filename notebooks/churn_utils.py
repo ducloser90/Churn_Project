@@ -1,4 +1,5 @@
 from pathlib import Path
+import pandas as pd
 
 DATA_DIR = Path("/Users/m1/Documents/Projects/churn/data")  
 RAW_DATA_DIR = DATA_DIR / "raw_data"
@@ -25,3 +26,12 @@ cat_cols = ['gender',
     'contract',
     'paperless_billing',
     'payment_method']
+
+PALETTE = ["#4C72B0", "#DD5A5A"]          # 0 = stayed (blue), 1 = churned (red)
+
+def load_splits():
+    """Return train_df, val_df, test_df exactly as saved by notebook 02."""
+    train_df = pd.read_csv(CLEAN_DATA_DIR / "train.csv")
+    val_df = pd.read_csv(CLEAN_DATA_DIR / "validation.csv")
+    test_df = pd.read_csv(CLEAN_DATA_DIR / "test.csv")
+    return train_df, val_df, test_df
