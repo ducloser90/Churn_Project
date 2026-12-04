@@ -1,2 +1,6 @@
 .venv/
 .DS_Store
+# Python bytecode and notebook checkpoints
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
