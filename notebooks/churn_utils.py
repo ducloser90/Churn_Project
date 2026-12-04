@@ -67,3 +67,6 @@ def metrics_at(y_true, proba, thr=0.50):
             "f1": f1_score(y_true, pred), "f2": fbeta_score(y_true, pred, beta=2),
             "accuracy": accuracy_score(y_true, pred), "share_flagged": pred.mean(),
             "roc_auc": roc_auc_score(y_true, proba), "pr_auc": average_precision_score(y_true, proba)}
+
+
+MODEL_DIR = Path("models_for_eda")
