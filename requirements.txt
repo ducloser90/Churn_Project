@@ -11,3 +11,7 @@ xgboost
 optuna
 great_expectations
 mlflow
+fastapi
+uvicorn
+pydantic
+requests
