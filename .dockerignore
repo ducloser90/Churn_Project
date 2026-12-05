@@ -1,0 +1,14 @@
+# Environment & secrets
+.venv
+venv
+.env
+.git
+
+# Python junk
+**/__pycache__
+**/*.pyc
+
+# Generated files the app doesn't need
+artifacts/mlflow.db
+**/*.log
+mlruns
