@@ -12,3 +12,15 @@ venv
 artifacts/mlflow.db
 **/*.log
 mlruns
+# Training-only files the app never uses
+data
+main.py
+run_pipeline.py
+requirements.txt
+notebooks
+models_eda
+README.md
+
+# Docker's own files
+Dockerfile
+.dockerignore
