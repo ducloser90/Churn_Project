@@ -50,8 +50,8 @@ Full metrics are in [`artifacts/metrics.json`](artifacts/metrics.json).
 Requires Python 3.12 or newer.
 
 ```bash
-git clone <repo-url>
-cd <repo-name>
+git clone [<repo-url>](https://github.com/ducloser90/Churn_Project.git)
+cd Churn_Project
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
